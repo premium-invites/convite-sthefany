@@ -27,7 +27,7 @@ window.CONFIG = {
     numero: "+559881088655", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
     mensagem: "Olá! Gostaria de confirmar minha presença no aniversário da Sthefany."
   },
-  mapa: "", // URL completa do Google Maps
+  mapa: "https://www.google.com/maps?q=-15.879414558410645,-48.05709457397461&z=17&hl=pt-BR", // URL completa do Google Maps
   contatoStudio: {
     numero: "+5588988692212", // WhatsApp do estúdio para o pop-up Info
     mensagem: "Olá! Vim pelo convite da Sthefany e gostaria conhecer os convites da Premium Invites."
@@ -75,7 +75,7 @@ window.CONFIG = {
     dresscode: true,
     presentes: true,
     contagem: false,
-    pix: false
+    pix: true
   },
 
   // 5. ARQUIVOS DAS ARTES (troque-os preservando os nomes para facilitar)
@@ -128,7 +128,7 @@ window.CONFIG = {
 
   // 8. PIX (botão em tela de presentes ou na página principal)
   pix: {
-    chave: "", // somente se funcionalidade pix estiver ativa
+    chave: "61996239351", // somente se funcionalidade pix estiver ativa
     tela: "presentes", // "presentes" ou "principal"
     texto: "Copiar chave Pix"
   },
