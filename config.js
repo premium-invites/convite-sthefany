@@ -191,10 +191,10 @@ hotspots: {
     "height": 13.5
   },
   "pix": {
-    "left": 23,
-    "top": 80,
-    "width": 54,
-    "height": 7
+    "left": 29.09,
+    "top": 81.29,
+    "width": 41.25,
+    "height": 4.32
   },
   "voltarManual": {
     "left": 25.24,
