@@ -1,0 +1,6 @@
+# Projeto Supabase compartilhado entre os convites do Premium Invites Studio.
+# No Dashboard, configure a Edge Function rsvp com Verify JWT desligado.
+# O endpoint valida tokens dos convidados e chave privada do painel internamente.
+# RESEND_API_KEY e RSVP_EMAIL_FROM ficam somente em Edge Functions > Secrets.
+[functions.rsvp]
+verify_jwt = false

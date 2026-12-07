@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#192638">
+  <title>Lista de presença | XV anos de Geovanna Correia</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;
+      --bg:#101729;--panel:#1e2a43;--line:#52627f;--text:#f5f7ff;--muted:#b8c8db;--accent:#ead6f5}
+    *{box-sizing:border-box}
+    body{background:radial-gradient(circle at top,#283752,var(--bg) 65%);color:var(--text);
+      margin:0;padding:22px 14px 60px;min-height:100vh}
+    main{max-width:960px;margin:auto}
+    h1{font-family:Georgia,serif;margin:0 0 6px;font-size:clamp(25px,5vw,36px)}
+    p{line-height:1.5;color:var(--muted)}
+    .card{background:rgba(30,42,67,.93);border:1px solid var(--line);border-radius:20px;
+      box-shadow:0 12px 40px #0004;padding:20px;margin:18px 0}
+    label{font-size:13px;font-weight:650;display:block;margin:12px 0 6px}
+    input,select{background:#fff;color:#172235;border:0;border-radius:11px;min-height:44px;
+      padding:10px 12px;font-size:15px;max-width:100%;width:100%}
+    button{font:inherit;cursor:pointer;border-radius:11px;border:1px solid #e6e8f355;
+      background:var(--accent);color:#192038;padding:11px 15px;min-height:44px;font-weight:700}
+    button.secondary{background:#374b67;color:#fff}
+    button:disabled{cursor:wait;opacity:.65}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+    .toolbar>*{flex:1;min-width:140px}
+    .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}
+    .total{background:#0e1c33;border:1px solid #ffffff22;border-radius:13px;padding:12px 8px;text-align:center}
+    .total b{font-size:clamp(18px,4vw,28px);display:block;color:#f3f6ff}
+    .total span{font-size:11px;color:var(--muted)}
+    .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+    th,td{padding:12px 11px;text-align:left;border-bottom:1px solid #53627a50}
+    th{background:#0d1d36;font-size:12px}tr:last-child td{border:0}
+    .yes{color:#abefc6;font-weight:700}.no{color:#ffb3b3;font-weight:650}
+    #notice{border-radius:11px;background:#415675;color:#fff;padding:11px 13px;margin:14px 0;font-size:13px}
+    #notice[data-error=true]{background:#663c49}
+    #accessCard{max-width:540px}
+    .fine{font-size:12px;color:var(--muted)}
+    .top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    [hidden]{display:none!important}
+    @media(max-width:500px){.card{padding:15px}.toolbar>*{min-width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><h1>Lista de presença</h1><p id="eventName">Premium Invites Studio • Painel privado da cliente</p></div>
+    <span class="fine">Painel privado • acesso por link exclusivo</span>
+  </header>
+  <p id="notice" role="status" aria-live="polite" hidden></p>
+  <section class="card" id="accessCard" hidden>
+    <h2>Este painel precisa do link exclusivo</h2>
+    <p>Abra o endereço completo que a Premium Invites compartilhou com você.
+    O link contém uma chave privada de acesso; não é necessário informar e-mail ou senha.</p>
+    <p class="fine">Por segurança, evite encaminhar esse endereço a outras pessoas.</p>
+  </section>
+  <section class="card" id="dashboard" hidden>
+    <h2>Resumo das confirmações</h2>
+    <div class="totals">
+      <div class="total"><b id="totalsYes">0</b><span>Pessoas confirmadas</span></div>
+      <div class="total"><b id="totalsNo">0</b><span>Não comparecerão</span></div>
+      <div class="total"><b id="totalsAll">0</b><span>Respostas registradas</span></div>
+      <div class="total"><b id="ageChildren">0</b><span>Crianças (0–10)</span></div>
+      <div class="total"><b id="ageTeens">0</b><span>Adolescentes (11–17)</span></div>
+      <div class="total"><b id="ageAdults">0</b><span>Adultos (18+)</span></div>
+      <div class="total"><b id="ageMissing">0</b><span>Faixa não informada</span></div>
+    </div>
+    <p class="fine" id="lastUpdate">Lista ainda não consultada</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar convidado pelo nome" aria-label="Buscar por nome">
+      <select id="filter" aria-label="Filtrar respostas">
+        <option value="all">Todas as respostas</option>
+        <option value="yes">Confirmados</option>
+        <option value="no">Não comparecerão</option>
+      </select>
+    </div>
+    <div class="toolbar">
+      <button id="reload" type="button" class="secondary">Atualizar lista</button>
+      <button id="xlsx" type="button">Baixar relatório Excel (.xlsx)</button>
+      <button id="csv" type="button" class="secondary">CSV (dados brutos)</button>
+    </div>
+    <p class="fine">Recomendado: relatório Excel formatado, com resumo e totalizações. O CSV é apenas uma alternativa técnica, sem visual de planilha. Os downloads incluem todos os registros.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nome</th><th>Resposta</th><th>Parentesco / vínculo</th><th>Titular responsável</th><th>Registrado em</th><th>Alterado em</th><th>Crianças (0–10)</th><th>Adolescentes (11–17)</th><th>Adultos (18+)</th><th>Não informada</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="6">Nenhum registro consultado.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="config.js?v=sthefany-rsvp181"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const c = window.CONFIG?.confirmacao || {};
+  let painelToken = '', registros = [];
+  const fmt = x => x ? new Date(x).toLocaleString('pt-BR') : '';
+  const show = (id, yes) => { $(id).hidden = !yes; };
+  function note(message, error=false) {
+    $('notice').textContent = message;
+    $('notice').dataset.error = String(error);
+    show('notice', Boolean(message));
+  }
+  function configured() {
+    try { return new URL(c.supabaseUrl).protocol === 'https:' && Boolean(c.supabasePublishableKey) &&
+      /^[a-z0-9][a-z0-9-]{2,79}$/.test(c.eventoId || ''); }
+    catch { return false; }
+  }
+  function setAccess(granted) {
+    show('accessCard', !granted);
+    show('dashboard', granted);
+  }
+  async function api(action) {
+    if (!/^[0-9a-f]{64}$/.test(painelToken))
+      throw Error('O link privado está incompleto.');
+    const url = new URL('/functions/v1/' + encodeURIComponent(c.funcao || 'rsvp'), c.supabaseUrl);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const res = await fetch(url, {
+        method:'POST', cache:'no-store', signal: controller.signal,
+        headers: { 'Content-Type':'application/json', apikey:c.supabasePublishableKey },
+        body:JSON.stringify({action, eventoId:c.eventoId, painelToken})
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw Error(body.error || 'Falha HTTP ' + res.status + '.');
+      return body;
+    } finally { clearTimeout(timeout); }
+  }
+  async function load() {
+    const btn = $('reload');
+    btn.disabled = true;
+    note('Consultando lista atualizada...');
+    try {
+      const result = await api('listar');
+      registros = result.registros || [];
+      $('lastUpdate').textContent = 'Consultada em: ' + fmt(result.atualizadoEm);
+      filterRows();
+      note(`Lista atualizada: ${registros.length} resposta(s).`);
+      return true;
+    } catch (err) {
+      note(err.message || 'Erro ao consultar lista.', true);
+      if (/link privado|incompleto|não autorizado/i.test(err.message || '')) setAccess(false);
+      return false;
+    } finally { btn.disabled = false; }
+  }
+  const faixas=['crianca','adolescente','adulto'];
+  const idadeCols=r=>[...faixas.map(f=>r.presente&&r.faixa_etaria===f?1:0),r.presente&&!faixas.includes(r.faixa_etaria)?1:0];
+  function individuais(registro) {
+    const rows=[{...registro,parentesco:'Titular',titular:registro.nome}];
+    if(registro.presente)for(let i=0;i<Math.max(0,Number(registro.pessoas||0)-1);i++){
+      const a=registro.acompanhantes?.[i];
+      rows.push({...registro,nome:a?.nome||'Nome não informado',parentesco:a?.parentesco||'Vínculo não informado',titular:registro.nome,faixa_etaria:a?.faixa_etaria||null});
+    }
+    return rows;
+  }
+  function filterRows() {
+    const word = $('search').value.trim().toLocaleLowerCase('pt-BR');
+    const selected = $('filter').value;
+    const visible = registros.flatMap(individuais).filter(r =>
+      (!word || [r.nome,r.titular,r.parentesco].some(v=>String(v).toLocaleLowerCase('pt-BR').includes(word))) &&
+      (selected === 'all' || (selected === 'yes') === r.presente)
+    );
+    const table = $('rows');
+    table.replaceChildren();
+    if (!visible.length) {
+      const tr=document.createElement('tr'),td=document.createElement('td');
+      td.colSpan=10;td.textContent='Nenhuma resposta encontrada.';tr.append(td);table.append(tr);
+    }
+    for (const r of visible) {
+      const tr = document.createElement('tr');
+      for (const value of [r.nome,r.presente?'Confirmado':'Não irá',r.parentesco,r.titular,fmt(r.criado_em),fmt(r.atualizado_em),...idadeCols(r)]) {
+        const td=document.createElement('td');
+        td.textContent=String(value ?? '');
+        tr.append(td);
+      }
+      tr.children[1].className=r.presente?'yes':'no';
+      table.append(tr);
+    }
+    $('totalsYes').textContent = String(registros.filter(x=>x.presente).reduce((sum,x)=>sum+Number(x.pessoas||0),0));
+    $('totalsNo').textContent = String(registros.filter(x=>!x.presente).length);
+    $('totalsAll').textContent = String(registros.length);
+    const counts=registros.flatMap(individuais).reduce((s,r)=>s.map((v,i)=>v+idadeCols(r)[i]),[0,0,0,0]);
+    ['ageChildren','ageTeens','ageAdults','ageMissing'].forEach((id,i)=>$(id).textContent=String(counts[i]));
+  }
+  function rowsForExport() {
+    return registros.flatMap(individuais).map(r=>[r.nome,r.presente?'Sim':'Não',r.parentesco,r.titular,fmt(r.criado_em),fmt(r.atualizado_em),...idadeCols(r)]);
+  }
+  function saveFile(blob,name) {
+    const href=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=href;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(href),3000);
+  }
+  function fileName(ext) {
+    return `lista-presenca-${c.eventoId}-${new Date().toISOString().slice(0,10)}.${ext}`;
+  }
+  function csvSafe(value) {
+    let str=String(value??'');
+    // Excel formula injection: prefixa nome ou qualquer célula iniciada por comandos de fórmula.
+    if (/^[\s\t\r\n]*[=+\-@]/.test(str)) str="'"+str;
+    return '"'+str.replaceAll('"','""')+'"';
+  }
+  function exportCSV() {
+    const columns=['Nome','Confirmou presença','Parentesco / vínculo','Titular responsável','Criado em','Atualizado em','Crianças (0–10)','Adolescentes (11–17)','Adultos (18+)','Não informada'];
+    const lines=[columns,...rowsForExport()].map(row=>row.map(csvSafe).join(';'));
+    saveFile(new Blob(['\uFEFFsep=;\r\n'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),fileName('csv'));
+  }
+  async function exportXLSX() {
+    if (!window.ExcelJS) {
+      note('A biblioteca Excel não carregou. Tente atualizar o painel ou use o CSV.',true);
+      return;
+    }
+    const btn=$('xlsx');btn.disabled=true;
+    try {
+      const wb=new window.ExcelJS.Workbook();
+      wb.creator='Premium Invites Studio';
+      wb.title='Lista de presenças — '+String(window.CONFIG?.nome || c.eventoId);
+      wb.subject='Confirmações de presença';
+      const sh=wb.addWorksheet('Presenças',{views:[{state:'frozen',ySplit:9}]});
+      sh.columns=[
+        {key:'nome',width:36},{key:'resposta',width:23},
+        {key:'parentesco',width:24},{key:'titular',width:36},
+        {key:'criado',width:23},{key:'atualizado',width:23},...Array.from({length:4},()=>({width:23}))
+      ];
+      const navy='15243C', gold='EAD2A0', soft='F0E7D7';
+      const header=(row,start,end,value,fill,fontSize,fontColor)=>{
+        sh.mergeCells(start+row+':'+end+row);
+        const cell=sh.getCell(start+row);
+        cell.value=value;
+        cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+fill}};
+        cell.font={name:'Aptos Display',bold:true,size:fontSize,color:{argb:'FF'+fontColor}};
+        cell.alignment={vertical:'middle',horizontal:'left',indent:1};
+      };
+      sh.getRow(1).height=27;
+      sh.getRow(2).height=28;
+      sh.mergeCells('A1:J2');
+      const title=sh.getCell('A1');
+      title.value='PREMIUM INVITES  |  LISTA DE PRESENÇA';
+      title.font={name:'Aptos Display',bold:true,size:17,color:{argb:'FFFFFFFF'}};
+      title.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+navy}};
+      title.alignment={vertical:'middle',horizontal:'left',indent:1};
+      sh.getRow(3).height=27;
+      header(3,'A','J','Evento: '+String(window.CONFIG?.nome || c.eventoId),navy,12,gold);
+      const present=registros.filter(r=>r.presente);
+      const people=present.reduce((n,r)=>n+Number(r.pessoas||0),0);
+      const companions=present.reduce((n,r)=>n+Math.max(0,Number(r.pessoas||0)-1),0);
+      const labels=[['A','B','PESSOAS CONFIRMADAS',people],
+        ['C','D','ACOMPANHANTES',companions],
+        ['E','F','RESPOSTAS REGISTRADAS',registros.length]];
+      sh.getRow(5).height=26;sh.getRow(6).height=36;
+      for(const [colA,colB,label,total] of labels){
+        sh.mergeCells(colA+'5:'+colB+'5');
+        sh.mergeCells(colA+'6:'+colB+'6');
+        for(const row of [5,6]){
+          const cell=sh.getCell(colA+row);
+          cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+soft}};
+          cell.alignment={horizontal:'center',vertical:'middle'};
+        }
+        const lbl=sh.getCell(colA+'5');
+        lbl.value=label;
+        lbl.font={name:'Aptos',bold:true,size:10,color:{argb:'FF34445A'}};
+        const val=sh.getCell(colA+'6');
+        val.value=total;
+        val.font={name:'Aptos Display',bold:true,size:19,color:{argb:'FF'+navy}};
+      }
+      sh.getRow(8).height=28;
+      header(8,'A','J','CONFIRMAÇÕES  •  '+(registros.length-present.length)+' não comparecerão',navy,11,'FFFFFF');
+      const heads=['NOME COMPLETO','RESPOSTA','VÍNCULO','TITULAR RESPONSÁVEL','CADASTRADO EM','ATUALIZADO EM','CRIANÇAS (0–10)','ADOLESCENTES (11–17)','ADULTOS (18+)','NÃO INFORMADA'];
+      sh.getRow(9).values=heads;sh.getRow(9).height=31;
+      sh.getRow(9).eachCell(cell=>{
+        cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+navy}};
+        cell.font={name:'Aptos',bold:true,size:10,color:{argb:'FFFFFFFF'}};
+        cell.alignment={vertical:'middle',wrapText:true};
+      });
+      const listaIndividual=registros.flatMap(individuais);
+      for(const [index,r] of listaIndividual.entries()){
+        const yes=r.presente===true;
+        const num=yes?Number(r.pessoas||1):0;
+        const row=sh.addRow([
+          String(r.nome||''), yes?'CONFIRMADO':'NÃO COMPARECERÁ',
+          r.parentesco,r.titular,
+          fmt(r.criado_em),fmt(r.atualizado_em),...idadeCols(r)
+        ]);
+        row.height=25;
+        row.eachCell((cell,col)=>{
+          cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+(index%2?'E8EFF7':'F5F7FA')}};
+          cell.font={name:'Aptos',size:10,color:{argb:'FF263445'}};
+          cell.alignment={vertical:'middle',wrapText:col===1};
+          if(col===3||col===4)cell.alignment={vertical:'middle',horizontal:'center'};
+        });
+        const status=row.getCell(2);
+        status.fill={type:'pattern',pattern:'solid',fgColor:{argb:yes?'FFDBF2E7':'FFF0E7D7'}};
+        status.font={name:'Aptos',bold:true,size:10,color:{argb:yes?'FF166B48':'FF8C3426'}};
+      }
+      sh.autoFilter={from:{row:9,column:1},to:{row:Math.max(10,9+listaIndividual.length),column:10}};
+      const sumRow=Math.max(10,9+listaIndividual.length)+1;
+      sh.getCell('A'+sumRow).value='TOTAL POR FAIXA ETÁRIA';
+      ['G','H','I','J'].forEach((col,i)=>{const result=listaIndividual.reduce((n,r)=>n+idadeCols(r)[i],0);const cell=sh.getCell(col+sumRow);cell.value={formula:'SUM('+col+'10:'+col+Math.max(10,9+listaIndividual.length)+')',result};cell.font={bold:true};});
+      const footer=sumRow+2;
+      sh.mergeCells('A'+footer+':J'+footer);
+      sh.getCell('A'+footer).value='Uma linha por pessoa (titular e acompanhantes). Relatório gerado em '+fmt(new Date().toISOString())+'.';
+      sh.getCell('A'+footer).font={name:'Aptos',italic:true,size:9,color:{argb:'FF6B7280'}};
+      sh.getRow(footer).height=23;
+      sh.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
+      const bytes=await wb.xlsx.writeBuffer();
+      saveFile(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),fileName('xlsx'));
+      note('Relatório Excel formatado exportado com sucesso.');
+    }catch(err){note('Não foi possível gerar Excel: '+err.message,true)}
+    finally{btn.disabled=false}
+  }
+  async function init() {
+    if (!configured()) {
+      setAccess(false);
+      note('Painel não configurado. Confira a URL e a chave pública no config.js.',true);
+      return;
+    }
+    $('eventName').textContent='Premium Invites Studio • ' + (window.CONFIG?.nome || c.eventoId);
+    $('reload').addEventListener('click',load);
+    $('search').addEventListener('input',filterRows);
+    $('filter').addEventListener('change',filterRows);
+    $('csv').addEventListener('click',async()=>{if(await load()) exportCSV()});
+    $('xlsx').addEventListener('click',async()=>{if(await load()) await exportXLSX()});
+    const fragment = new URLSearchParams(location.hash.slice(1));
+    const fromLink = fragment.get('chave') || '';
+    const storeKey = 'premium-painel-v1-' + c.eventoId;
+    let candidate = fromLink;
+    if (!candidate) {
+      try { candidate=sessionStorage.getItem(storeKey) || ''; } catch {}
+    }
+    if (!/^[0-9a-f]{64}$/.test(candidate)) {
+      setAccess(false);
+      note('O endereço aberto não contém a chave privada. Use o link completo recebido.',true);
+      return;
+    }
+    painelToken=candidate;
+    try { sessionStorage.setItem(storeKey,painelToken); } catch {}
+    setAccess(true);
+    await load();
+  }
+  init().catch(err=>note('Erro no painel: '+err.message,true));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Premium Invites Studio v1.4 — Formulário RSVP adaptado às cores do convite */
+#rsvpScrim[hidden], #rsvpScrim [hidden] { display: none !important; }
+#rsvpScrim.rsvp-scrim {
+  position:fixed; top:var(--rsvp-top,0px); left:0; right:0; height:var(--rsvp-height,100dvh); z-index:1000; display:flex; align-items:center; justify-content:center;
+  padding:12px; background:rgba(4,9,22,.76); backdrop-filter:blur(13px);
+  -webkit-backdrop-filter:blur(13px); color:var(--texto,#fff);
+}
+#rsvpScrim .rsvp-card {
+  position:relative; width:100%; max-width:420px; max-height:100%; overflow-y:auto; min-height:0; flex-shrink:0; overscroll-behavior:contain; -webkit-text-size-adjust:100%;
+  padding:26px 20px 18px; border:1px solid var(--borda,rgba(255,255,255,.5));
+  border-radius:25px; background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.07)),
+    var(--fundo,#17223a); box-shadow:0 20px 55px rgba(0,0,0,.55);
+  -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+}
+#rsvpScrim .rsvp-close {position:absolute; right:13px; top:8px; padding:1px 9px; border:0;
+  background:transparent; color:inherit; font-size:30px; line-height:1.3; z-index:2;}
+#rsvpScrim .rsvp-heading{text-align:center;margin-bottom:15px}
+#rsvpScrim .rsvp-heading h2{font-size:clamp(18px,5vw,23px);font-family:Georgia,serif;margin:4px 0 6px;line-height:1.16}
+#rsvpScrim .rsvp-heading p{font-size:12px;line-height:1.45;color:#e3e7f2;margin:0}
+#rsvpScrim .rsvp-heart{font-size:32px;color:var(--destaque,#eed3f0);line-height:1}
+#rsvpScrim label,#rsvpScrim legend{display:block;font-size:12px;font-weight:650;margin:0 0 8px}
+#rsvpScrim input[type=text],#rsvpScrim select{
+  display:block;width:100%;min-height:43px;border-radius:12px;padding:10px 12px;
+  background:#fffefd;color:#1b2637;border:1px solid #cbd1dd;font-size:16px;
+  margin-bottom:13px;outline-offset:2px;
+}
+#rsvpScrim fieldset{margin:0 0 13px;padding:0;border:0}
+#rsvpScrim .rsvp-options label{display:flex;align-items:center;gap:9px;min-height:39px;
+  font-size:13px;font-weight:450;margin:4px 0;padding:8px;border-radius:10px;
+  border:1px solid #ffffff33;background:#ffffff11}
+#rsvpScrim input[type=radio]{accent-color:var(--destaque,#dbc1e5);width:17px;height:17px;flex:none}
+#rsvpScrim button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#rsvpScrim button:disabled{opacity:.6;cursor:wait}
+#rsvpScrim .rsvp-primary,#rsvpScrim .rsvp-secondary{display:block;width:100%;min-height:46px;
+  border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin:12px 0 0}
+#rsvpScrim .rsvp-primary{border:1px solid #fff8;background:var(--destaque,#e9d5ed);color:#192139}
+#rsvpScrim .rsvp-secondary{background:#ffffff22;border:1px solid #fff8;color:inherit}
+#rsvpScrim .rsvp-message{padding:11px 12px;margin-bottom:13px;border-radius:12px;
+  background:rgba(158,57,57,.21);border:1px solid #ff8b8b99;font-size:12px;line-height:1.5}
+#rsvpScrim .rsvp-message[data-error=false]{background:#225a4160;border-color:#8addb0}
+#rsvpScrim .rsvp-loading{text-align:center;padding:15px;font-size:13px}
+#rsvpScrim .rsvp-summary{text-align:center;font-size:14px;line-height:1.4}
+#rsvpScrim .rsvp-success{color:#c5f2db;font-weight:700}
+#rsvpScrim .rsvp-person{font-size:17px;font-weight:700;margin:8px 0}
+#rsvpScrim .rsvp-muted{font-size:12px;color:#dce1ea}
+#rsvpScrim .rsvp-note{font-size:10px;line-height:1.45;color:#d5d8e0;margin:17px 0 0;text-align:center}
+@media(max-height:650px){#rsvpScrim .rsvp-card{padding:18px 15px 12px}#rsvpScrim .rsvp-heading p{display:none}}
+
+#rsvpScrim .rsvp-companion{border:1px solid #ffffff44;border-radius:14px;padding:12px;margin:12px 0;background:#ffffff0d}
+#rsvpScrim .rsvp-companion legend{padding:0 6px;color:var(--destaque,#eed3f0)}
+#rsvpScrim .rsvp-companion select{margin-bottom:0}
+#rsvpScrim #rsvpCompanionSummary p{margin:5px 0;overflow-wrap:anywhere}
+
+/* RSVP mobile: width independent of invitation stage and keyboard height. */
+#rsvpScrim input[type=text],#rsvpScrim select,#rsvpScrim textarea{font-size:16px;max-width:100%;}
+#rsvpScrim .rsvp-companion{min-width:0;}
+#rsvpScrim .rsvp-remove-inline{margin-top:12px;min-height:44px;}
+#rsvpScrim #rsvpPeopleLabel{margin-top:14px;}
+#rsvpScrim #rsvpAdd{min-height:46px;}
+
+/* Ordem visual explícita: botão adicionar depois de todos os acompanhantes. */
+#rsvpScrim #rsvpPeopleWrap{display:flex;flex-direction:column;min-width:0;}
+#rsvpScrim #rsvpPeopleLabel{order:0;}
+#rsvpScrim #rsvpLimitNote{order:1;}
+#rsvpScrim #rsvpPeople{order:2;}
+#rsvpScrim #rsvpCompanions{order:3;min-width:0;}
+#rsvpScrim #rsvpFreeControls{order:4;}

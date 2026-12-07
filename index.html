@@ -1,0 +1,366 @@
+---
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b35">
+  <meta name="robots" content="noindex,nofollow">
+  {% comment %}Master v1.3: Jekyll do GitHub Pages gera URLs absolutas para o WhatsApp. Sem Actions.{% endcomment %}
+  {% assign base_social = site.url | append: site.baseurl %}
+  {% assign foto_social = base_social | append: '/assets/preview-whatsapp.jpg' %}
+  {% assign nome_social = site.github.repository_name | default: site.title | default: 'Convite especial' | remove: 'convite-interativo-' | remove: 'convite-' | replace: '-', ' ' | capitalize %}
+  <title>{{ nome_social | escape }} • Convite Especial | Premium Invites</title>
+  <meta name="description" content="Um convite especial da Premium Invites. Abra e descubra os detalhes da celebração.">
+  <link rel="canonical" href="{{ base_social }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Premium Invites">
+  <meta property="og:title" content="{{ nome_social | escape }} • Convite Especial">
+  <meta property="og:description" content="Você está convidado! Abra o convite e descubra os detalhes da celebração.">
+  <meta property="og:url" content="{{ base_social }}/">
+  <meta property="og:image" content="{{ foto_social }}">
+  <meta property="og:image:secure_url" content="{{ foto_social }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Arte de prévia do convite Premium Invites">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ nome_social | escape }} • Convite Especial">
+  <meta name="twitter:description" content="Você está convidado! Abra o convite especial.">
+  <meta name="twitter:image" content="{{ foto_social }}">
+  <link rel="stylesheet" href="rsvp-mobile4.css">
+  <style>
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
+    :root{--fundo:#0d1b35;--destaque:#d4adce;--texto:#fff;--vidro:rgba(255,255,255,.17);--borda:rgba(255,255,255,.55)}
+    body{background:#090e1b;color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+    button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #ffd16e;outline-offset:3px}
+    #app{width:100%;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#1f2e4b,#090e1b)}
+    #stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.77778vw);aspect-ratio:9/16;background:var(--fundo);overflow:hidden;box-shadow:0 0 70px #0009;isolation:isolate}
+    .screen{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .33s ease}
+    .screen.active{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
+    .art{width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
+    .area{position:absolute;border:0;padding:0;min-width:12px;min-height:10px;background:transparent;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--texto);touch-action:none;border-radius:20px}
+    .area.glass{background:var(--vidro);border:1px solid var(--borda);border-radius:24%;backdrop-filter:blur(15px) saturate(1.55);-webkit-backdrop-filter:blur(15px) saturate(1.55);box-shadow:inset 0 1px 1px #fff8,0 6px 20px #0002;flex-direction:column;gap:5px;text-align:center;padding:7px}
+    .area.glass:active{transform:scale(.96)}.area .sym{font-size:clamp(17px,4.2vw,28px);line-height:1.1;filter:drop-shadow(0 1px 3px #0003)}
+    .area .lbl{font-size:clamp(8px,2.1vw,12px);font-weight:650;line-height:1.15;text-shadow:0 1px 3px #0008}
+    .area.info-button.glass{border-radius:50%;font-family:Georgia,serif}.area.info-button .sym{font-weight:700;font-size:clamp(19px,4vw,27px)}
+    .area.utility{background:var(--vidro);border:1px solid var(--borda);border-radius:100px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:center;font-size:clamp(11px,2.65vw,14px);font-weight:650;padding:5px}
+    .area.transparent{border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .area.transparent .lbl,.area.transparent .sym,.area.transparent .utility-label{display:none}
+    .area.info-button .lbl{display:none}
+    #musicControl{position:absolute;top:13px;right:13px;z-index:10;background:#0006;border:1px solid #fff5;border-radius:50%;width:38px;height:38px;display:none;place-items:center;backdrop-filter:blur(14px);font-size:19px}
+    /* Recuperação de áudio no iPhone: botão acionável por um toque real. */
+    #musicPrompt{position:absolute;top:57px;right:12px;z-index:11;display:none;align-items:center;justify-content:center;gap:6px;max-width:calc(100% - 24px);padding:11px 14px;min-height:42px;background:#14233ef0;color:#fff;border:1px solid #fffb;border-radius:100px;box-shadow:0 4px 20px #0007;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:650}
+    #musicPrompt.show{display:flex}
+    #videoScreen{background:#000}#openingVideo{width:100%;height:100%;object-fit:contain}#skipVideo{position:absolute;right:16px;bottom:24px;background:#0008;border:1px solid #fff8;border-radius:100px;padding:10px 16px}
+    #openCover{position:absolute;inset:0;border:0;background:none;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-end;padding-bottom:11%;text-shadow:0 2px 7px #0009}
+    #coverPrompt{background:#14172d90;padding:9px 22px;border:1px solid #fff9;border-radius:100px;font-size:13px;backdrop-filter:blur(9px)}
+    #infoScrim{position:absolute;inset:0;background:#040714bc;backdrop-filter:blur(18px);z-index:12;display:none;place-items:center;padding:7%}
+    #infoScrim.open{display:grid}
+    #infoCard{position:relative;max-height:90%;max-width:92%;aspect-ratio:3/4;width:min(84%,360px);border-radius:20px;overflow:hidden;box-shadow:0 16px 50px #0009}
+    #infoCard .art{width:100%;height:100%;object-fit:fill}#infoCard .area{border-radius:17px}
+    #infoDismiss{z-index:2}#infoDismiss.glass{border-radius:50%;font-size:26px}
+    .countdown{text-align:center;width:100%;background:var(--vidro);border:1px solid var(--borda);border-radius:100px;backdrop-filter:blur(10px);padding:8px 9px;color:var(--texto);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(10px,3vw,17px);letter-spacing:.03em}
+    .notice{position:absolute;left:7%;right:7%;bottom:4%;z-index:11;background:#101927d9;border:1px solid #ffffff55;padding:8px 12px;border-radius:12px;text-align:center;font-size:12px}
+    #editorUI{position:fixed;z-index:99;top:8px;left:8px;width:min(350px,calc(100vw - 16px));padding:12px;background:#121a2ff2;border:1px solid #ffffff66;border-radius:15px;color:white;display:none;gap:8px;box-shadow:0 8px 30px #0008}
+    #editorUI.open{display:grid}
+    #editorUI label{font-size:12px;font-weight:650;display:block}
+    #editorUI select,#editorUI button{width:100%;background:#253252;color:white;border:1px solid #ffffff55;border-radius:8px;padding:9px;font-size:13px}
+    #editorUI textarea{font-size:11px;width:100%;max-height:170px;background:#0a1427;color:white;resize:vertical}
+    #editorUI .editor-hint{color:#c9d6ee;line-height:1.35}
+    #editorUI .editor-group{display:grid;gap:5px}
+    #editorUI .editor-preview{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500}
+    #editorUI .editor-preview input{width:17px;height:17px;accent-color:#f1d67c}
+    #editorUI #editMinimize{background:#253252;border-color:#c8e5f766}
+    #editorUI.editor-collapsed > :not(strong):not(#editMinimize){display:none}
+    #editorUI #editAllInvisible{background:#30445e}
+    #editorUI #editCopy{background:#395e71;font-weight:700}
+    #editorUI .editor-output-note{font-size:11px;color:#c9d6ee}
+    .editor-on .area{outline:1.5px dashed #ffe478;outline-offset:-2px;background:#51450155!important;cursor:grab}
+    .editor-on .area[data-selected="true"]{outline:2.5px solid #64e4ff;outline-offset:-2px;background:#2a85a355!important}
+    .editor-on .area::after{content:attr(data-editor);position:absolute;bottom:100%;left:0;background:#332b17e8;color:white;font-size:10px;padding:2px 5px;border-radius:5px;white-space:nowrap}
+    .resize-handle{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:4px;background:#ffe478;border:2px solid #352c17;display:none}
+    .editor-on .resize-handle{display:block;cursor:nwse-resize}
+    /* Prévia fiel: as áreas invisíveis ficam invisíveis, mas continuam clicáveis quando sair do editor. */
+    .editor-on.editor-preview-mode .area{outline:0!important;cursor:default;background:transparent!important}
+    .editor-on.editor-preview-mode .area.glass,.editor-on.editor-preview-mode .area.utility{background:var(--vidro)!important}
+    .editor-on.editor-preview-mode .area::after,.editor-on.editor-preview-mode .resize-handle{display:none!important}
+    @media(max-height:700px){#editorUI{max-height:calc(100dvh - 16px);overflow-y:auto}}
+    @media(max-width:370px){.area .lbl{font-size:9px}}@media(prefers-reduced-motion:reduce){.screen{transition:none}}
+  </style>
+</head>
+<body>
+  <div id="app"><main id="stage" aria-label="Convite interativo">
+    <section id="carta" class="screen"><img class="art" alt="Carta de abertura"><button id="openCover" aria-label="Abrir o convite"><span id="coverPrompt">Toque para abrir</span></button></section>
+    <section id="videoScreen" class="screen"><video id="openingVideo" playsinline webkit-playsinline preload="metadata"></video><button id="skipVideo" type="button">Pular vídeo</button></section>
+    <section id="principal" class="screen"><img class="art" alt="Página principal do convite"><div id="mainAreas"></div></section>
+    <section id="manual" class="screen"><img class="art" alt="Manual do convidado"><div id="manualAreas"></div></section>
+    <section id="dresscode" class="screen"><img class="art" alt="Dress code"><div id="dressAreas"></div></section>
+    <section id="presentes" class="screen"><img class="art" alt="Sugestões de presentes"><div id="giftAreas"></div></section>
+    <button id="musicControl" type="button" aria-label="Ativar ou pausar música">♪</button>
+    <button id="musicPrompt" type="button" aria-label="Ativar música do convite">🎵 Toque para ouvir a música</button>
+    <div id="infoScrim" role="dialog" aria-modal="true" aria-label="Informações do convite"><div id="infoCard"><img class="art" alt="Informações e contato"><button id="infoDismiss" class="area" type="button" aria-label="Fechar informações"><span class="sym">×</span></button><div id="infoAreas"></div></div></div>
+  </main></div>
+  <section id="editorUI" aria-label="Editor de áreas clicáveis">
+    <strong>EDITAR BOTÕES • ?editor=1</strong><button id="editMinimize" type="button">Minimizar editor</button>
+    <small class="editor-hint">Escolha a tela e o botão. Arraste a área marcada para mover e use o quadradinho amarelo para redimensionar.</small>
+    <div class="editor-group"><label for="editView">1. Tela</label><select id="editView"><option value="principal">Principal</option><option value="manual">Manual</option><option value="dresscode">Dress code</option><option value="presentes">Presentes</option><option value="info">Pop-up Info</option></select></div>
+    <div class="editor-group"><label for="editTarget">2. Botão / área de clique</label><select id="editTarget"></select></div>
+    <div class="editor-group"><label for="editAppearance">3. Aparência desse botão</label><select id="editAppearance"><option value="invisivel">Somente área de clique (invisível)</option><option value="glass">Mostrar botão Liquid Glass</option><option value="utilitario">Mostrar botão simples</option></select></div>
+    <small class="editor-hint">“Invisível” remove apenas o desenho do botão; a área continua funcionando sobre a arte.</small>
+    <button id="editAllInvisible" type="button">Deixar todos desta tela invisíveis</button>
+    <label class="editor-preview" for="editPreview"><input id="editPreview" type="checkbox"> Visualizar sem marcações de edição</label>
+    <button id="editCopy" type="button">Copiar posições + aparências</button>
+    <small class="editor-output-note">Cole os dois blocos gerados dentro de <b>window.CONFIG</b>, substituindo <b>hotspots</b> e <b>aparenciaBotoes</b>.</small>
+    <textarea id="editOutput" rows="5" readonly placeholder="O código para o config.js aparecerá aqui..."></textarea>
+  </section>
+  <script src="config.js?v=181"></script>
+  <script src="rsvp-mobile4.js"></script>
+  <script>
+  (()=>{'use strict';
+    const C=window.CONFIG;
+    if(!C){document.body.innerHTML='<div style="padding:3rem;color:white">Arquivo config.js não encontrado.</div>';return}
+    const q=s=>document.querySelector(s), stage=q('#stage'), main=q('#mainAreas');
+    const F=C.funcionalidades||{}, T=C.textos||{}, H=C.hotspots||{};
+    const mainKeys=['confirm','map','gift','dress','manual','album'];
+    const areaNames={confirm:'Confirmar presença',map:'Localização',gift:'Presentes',dress:'Dress code',manual:'Manual do convidado',album:'Álbum',info:'Informações (i)',pix:'Copiar Pix',voltarManual:'Voltar (Manual)',voltarDress:'Voltar (Dress code)',voltarPresentes:'Voltar (Presentes)',contatoInfo:'Contato (Info)',fecharInfo:'Fechar Info'};
+    function defaultAppearance(key){
+      if(mainKeys.includes(key))return C.principal?.estiloBotoes==='invisivel'?'invisivel':'glass';
+      if(key==='info')return C.principal?.infoEstilo==='invisivel'?'invisivel':'glass';
+      if(key==='pix')return C.botoesNasArtes?.mostrarPix===false?'invisivel':'utilitario';
+      if(key.startsWith('voltar'))return C.botoesNasArtes?.mostrarVoltar===false?'invisivel':'utilitario';
+      if(key==='contatoInfo')return C.botoesNasArtes?.mostrarContatoInfo===true?'utilitario':'invisivel';
+      if(key==='fecharInfo')return C.botoesNasArtes?.mostrarFecharInfo===false?'invisivel':'glass';
+      return 'invisivel';
+    }
+    const appearances={};
+    for(const key of Object.keys(areaNames)){
+      const val=C.aparenciaBotoes?.[key];
+      appearances[key]=['invisivel','glass','utilitario'].includes(val)?val:defaultAppearance(key);
+    }
+    const areaElements=new Map();
+    const appearanceClass=key=>({invisivel:'transparent',glass:'glass',utilitario:'utility'})[appearances[key]]||'transparent';
+    function updateAreaAppearance(key){
+      for(const el of areaElements.get(key)||[]){
+        el.classList.remove('transparent','glass','utility');el.classList.add(appearanceClass(key));
+      }
+    }
+    const flags={...F,info:true};const music=new Audio();music.loop=true;music.preload='auto';music.volume=Math.max(0,Math.min(1,Number(C.midia?.volume??.5)));
+    const edit=new URLSearchParams(location.search).get('editor')==='1';
+    let current='carta',audioEnabled=false,videoPlaying=false,drag=null;
+    const icons={confirm:'✓',map:'⌖',manual:'☰',dress:'✧',gift:'♢',album:'▤',info:'i',pix:'⧉'};
+    const labels={confirm:T.confirmar||'Confirmar presença',map:T.localizacao||'Localização',manual:T.manual||'Manual',dress:T.dresscode||'Dress code',gift:T.presentes||'Presentes',album:T.album||'Álbum',info:'Info',pix:C.pix?.texto||'Copiar Pix'};
+    const actions={confirm:()=>C.confirmacao?.usarListaSupabase?window.PremiumRSVP.open():openWhatsApp(C.whatsapp),map:()=>openURL(C.mapa),manual:()=>show('manual'),dress:()=>show('dresscode'),gift:()=>show('presentes'),album:()=>openURL(C.album?.link||'album/'),info:()=>openInfo(),pix:()=>copyPix(),voltarManual:()=>show('principal'),voltarDress:()=>show('principal'),voltarPresentes:()=>show('principal'),contatoInfo:()=>openWhatsApp(C.contatoStudio),fecharInfo:()=>closeInfo()};
+    document.title=`Convite ${C.nome||'Especial'} | Premium Invites`;
+    const root=document.documentElement.style;
+    for(const [name,val] of Object.entries({fundo:C.tema?.corFundo,destaque:C.tema?.corDestaque,texto:C.tema?.corTexto,vidro:C.tema?.vidro,borda:C.tema?.bordaVidro}))if(val)root.setProperty('--'+name,val);
+    document.querySelector('meta[name="theme-color"]').content=C.tema?.corFundo||'#0d1b35';
+    const artMap={carta:'carta',principal:'principal',manual:'manual',dresscode:'dresscode',presentes:'presentes'};
+    for(const [screen,key] of Object.entries(artMap)){const img=q('#'+screen+' .art');if(img)img.src=C.artes?.[key]||''}
+    q('#infoCard .art').src=C.artes?.info||'';
+    q('#coverPrompt').textContent=T.abrir||'Toque para abrir';q('#skipVideo').textContent=T.pularVideo||'Pular vídeo';
+    if(F.musica&&C.artes?.musica){music.src=C.artes.musica;q('#musicControl').style.display='grid'}
+    const video=q('#openingVideo');if(F.video&&C.artes?.video){video.src=C.artes.video;video.muted=C.midia?.videoMudo!==false;video.defaultMuted=video.muted;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');if(video.muted)video.setAttribute('muted','');q('#skipVideo').hidden=C.midia?.mostrarPularVideo===false}
+    const defaultPos={confirm:{left:8,top:62,width:24,height:13.5},map:{left:38,top:62,width:24,height:13.5},gift:{left:68,top:62,width:24,height:13.5},dress:{left:23,top:77,width:24,height:13.5},manual:{left:53,top:77,width:24,height:13.5},info:{left:44,top:91,width:12,height:6.75},album:{left:38,top:80,width:24,height:13.5},pix:{left:23,top:80,width:54,height:7},voltarManual:{left:22,top:88,width:56,height:7},voltarDress:{left:22,top:88,width:56,height:7},voltarPresentes:{left:22,top:88,width:56,height:7},contatoInfo:{left:17,top:78,width:66,height:10},fecharInfo:{left:84,top:3,width:12,height:9},contador:{left:20,top:46,width:60,height:9}};
+    const places=JSON.parse(JSON.stringify({...defaultPos,...H}));
+    const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+    const pos=(el,key)=>{const p=places[key]||defaultPos[key];if(!p)return;for(const v of ['left','top','width','height'])el.style[v]=Number(p[v])+'%'};
+    function applyPos(el,key,p){places[key]={left:Math.round(p.left*100)/100,top:Math.round(p.top*100)/100,width:Math.round(p.width*100)/100,height:Math.round(p.height*100)/100};pos(el,key)}
+    function safeURL(url){if(typeof url!=='string'||!url.trim())return null;try{const u=new URL(url,location.href);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
+    function openURL(url){const safe=safeURL(url);if(!safe){toast('Link ainda não configurado no config.js');return}window.open(safe,'_blank','noopener,noreferrer')}
+    function openWhatsApp(data){const number=String(data?.numero||'').replace(/\D/g,'');if(number.length<10){toast('WhatsApp ainda não configurado no config.js');return}openURL('https://wa.me/'+number+'?text='+encodeURIComponent(data?.mensagem||''))}
+    async function copyPix(){const key=C.pix?.chave?.trim();if(!key){toast('Chave Pix não configurada');return}try{await navigator.clipboard.writeText(key);toast('Chave Pix copiada!')}catch{const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Chave Pix copiada!')}}
+    function toast(message){let n=document.querySelector('.notice');if(n)n.remove();n=document.createElement('div');n.className='notice';n.textContent=message;stage.appendChild(n);setTimeout(()=>n.remove(),3000)}
+    function show(id){if(edit&&current!==id)closeInfo();for(const s of document.querySelectorAll('.screen'))s.classList.toggle('active',s.id===id);current=id;videoPlaying=id==='videoScreen';if(!videoPlaying)video.pause()}
+    function openInfo(){q('#infoScrim').classList.add('open');q('#infoDismiss').focus()}
+    function closeInfo(){q('#infoScrim').classList.remove('open')}
+    // iOS/Brave/Safari: music.play() E video.play() devem ocorrer na mesma ação
+    // direta do usuário. Nunca aguardar uma Promise do áudio antes de abrir o vídeo.
+    // O arquivo precisa corresponder à extensão real (.m4a AAC ou .mp3 MP3).
+    const musicButton=q('#musicControl'),musicPrompt=q('#musicPrompt');
+    let manualMusicPause=false,openingStarted=false;
+    function syncMusicUI(){
+      audioEnabled=!music.paused&&!music.ended;
+      musicButton.textContent=audioEnabled?'♫':'♪';
+      musicButton.setAttribute('aria-label',audioEnabled?'Pausar música':'Ativar música');
+      if(audioEnabled)musicPrompt.classList.remove('show');
+    }
+    function promptMusic(text='🎵 Toque para ouvir a música'){
+      if(!F.musica||!music.src||edit)return;
+      musicPrompt.textContent=text;
+      musicPrompt.classList.add('show');
+    }
+    function startMusic(){
+      if(!F.musica||!music.src||edit)return;
+      manualMusicPause=false;
+      try{
+        // Chamar play() já no clique. O tratamento da Promise é assíncrono,
+        // mas NÃO bloqueia o vídeo nem muda a página do convite.
+        const p=music.play();
+        if(p&&typeof p.then==='function')p.then(syncMusicUI).catch(err=>{
+          console.warn('Música não iniciou:',err);
+          syncMusicUI();promptMusic();
+        });
+      }catch(err){
+        console.warn('Música não iniciou:',err);
+        syncMusicUI();promptMusic();
+      }
+    }
+    function finishOpening(){show('principal');}
+    function enter(){
+      if(openingStarted)return;
+      openingStarted=true;
+      startMusic(); // pedido de áudio no PRIMEIRO toque da carta
+      if(F.video&&video.src){
+        show('videoScreen');
+        try{video.currentTime=0}catch{}
+        try{
+          const p=video.play(); // mesmo clique, sem aguardar audio.play()
+          if(p&&p.catch)p.catch(()=>finishOpening());
+        }catch{finishOpening()}
+      }else finishOpening();
+    }
+    q('#openCover').onclick=enter;
+    q('#skipVideo').onclick=finishOpening;
+    video.addEventListener('ended',finishOpening);
+    video.addEventListener('error',()=>{if(current==='videoScreen')finishOpening()});
+    musicPrompt.onclick=()=>startMusic();
+    musicButton.onclick=()=>{
+      if(music.paused)startMusic();
+      else{manualMusicPause=true;music.pause();musicPrompt.classList.remove('show');syncMusicUI()}
+    };
+    music.addEventListener('play',syncMusicUI);
+    music.addEventListener('pause',()=>{
+      syncMusicUI();
+      if(openingStarted&&!manualMusicPause)promptMusic();
+    });
+    music.addEventListener('error',()=>{
+      syncMusicUI();
+      if(openingStarted)promptMusic('🎵 Tentar ativar a música');
+      console.warn('Arquivo de música ausente ou incompatível. Verifique extensão e codec.');
+    });
+    q('#infoDismiss').onclick=()=>{if(!edit)closeInfo()};q('#infoScrim').addEventListener('click',e=>{if(e.target===q('#infoScrim'))closeInfo()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
+    function registerArea(el,key){
+      el.dataset.key=key;el.dataset.editor=areaNames[key]||key;
+      el.classList.add(appearanceClass(key));
+      if(!areaElements.has(key))areaElements.set(key,[]);
+      areaElements.get(key).push(el);
+      if(edit){const h=document.createElement('span');h.className='resize-handle';h.setAttribute('aria-hidden','true');el.append(h)}
+      pos(el,key);return el;
+    }
+    function makeArea(key,parent,{label='',symbol='',cls='',action=null}={}){
+      const el=document.createElement('button');el.type='button';el.className='area '+cls;el.setAttribute('aria-label',label||key);
+      if(symbol){const span=document.createElement('span');span.className='sym';span.textContent=symbol;el.append(span)}
+      if(label && key!=='info' && key!=='fecharInfo' && (!mainKeys.includes(key)||C.principal?.mostrarRotulos!==false)){
+        const span=document.createElement('span');span.className='lbl';span.textContent=label;el.append(span);
+      }
+      el.addEventListener('click',e=>{if(edit){e.preventDefault();return}const fn=action||actions[key];if(fn)fn()});
+      parent.append(el);return registerArea(el,key)
+    }
+    const mainOpts=[['confirm',flags.confirmar],['map',flags.localizacao],['gift',flags.presentes],['dress',flags.dresscode],['manual',flags.manual],['album',Boolean(C.album?.ativo)]];
+    const active=mainOpts.filter(([,on])=>on).map(([key])=>key);
+    function automaticPositions(items){const w=Number(C.principal?.tamanhoGlass)||23;const gap=4;const top=Number(C.principal?.topoGlass)||61;const vh=w*9/16;const groups=[];if(items.length===4){groups.push(items.slice(0,2),items.slice(2))}else{for(let i=0;i<items.length;i+=3)groups.push(items.slice(i,i+3))}const nrows=groups.length;let r=0;for(const group of groups){const span=group.length*w+(group.length-1)*gap;const start=(100-span)/2;for(let i=0;i<group.length;i++){places[group[i]]={left:start+i*(w+gap),top:top+r*(vh+2.2),width:w,height:vh}}r++}return nrows}
+    // "manual" preserva exatamente os hotspots salvos em config.js.
+    if(C.principal?.layout==='automatico')automaticPositions(active);
+    for(const key of active)makeArea(key,main,{label:labels[key],symbol:icons[key]});
+    if(flags.pix&&C.pix?.tela==='principal')makeArea('pix',main,{label:C.pix?.texto||'Copiar chave Pix'});
+    makeArea('info',main,{label:'Informações',symbol:'i',cls:'info-button'});
+    const addBack=(id,key)=>makeArea(key,q('#'+id+'Areas'),{label:T.voltar||'Voltar'});
+    for(const [name,key,enabled] of [['manual','voltarManual',flags.manual],['dress','voltarDress',flags.dresscode],['gift','voltarPresentes',flags.presentes]])if(enabled)addBack(name,key);
+    if(flags.pix&&C.pix?.tela==='presentes'&&flags.presentes)makeArea('pix',q('#giftAreas'),{label:C.pix?.texto||'Copiar chave Pix'});
+    makeArea('contatoInfo',q('#infoAreas'),{label:'Falar com o estúdio'});
+    const infoDismiss=q('#infoDismiss');
+    registerArea(infoDismiss,'fecharInfo');
+    infoDismiss.addEventListener('click',e=>{if(edit)e.preventDefault()});
+    function placeCountdown(){const t=document.createElement('div');t.className='area';t.dataset.key='contador';const c=document.createElement('div');c.className='countdown';t.append(c);main.append(t);pos(t,'contador');t.style.pointerEvents='none';if(C.contagem?.corTexto)c.style.color=C.contagem.corTexto;const deadline=new Date(C.dataEvento).getTime();function tick(){const ms=deadline-Date.now();if(!Number.isFinite(ms)){c.textContent='Data não configurada';return}if(ms<=0){c.textContent=C.contagem?.textoFinal||'A festa começou!';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);c.textContent=`${d}d  ${String(h).padStart(2,'0')}h  ${String(m).padStart(2,'0')}m  ${String(s).padStart(2,'0')}s`}tick();setInterval(tick,1000)}
+    if(flags.contagem)placeCountdown();
+    if(flags.carta)show('carta');else{show('principal');if(flags.musica&&music.src)promptMusic()}
+    // EDITOR: posições e aparência separadas. Nada é salvo até copiar para o config.js.
+    if(edit){
+      document.body.classList.add('editor-on');q('#editorUI').classList.add('open');
+      const view=q('#editView'), targetPicker=q('#editTarget'), appearancePicker=q('#editAppearance');
+      let selectedKey=null;
+      const areasInView=()=>{
+        const name=view.value, holder=name==='principal'?main:name==='info'?q('#infoCard'):q('#'+(name==='dresscode'?'dress':name==='presentes'?'gift':'manual')+'Areas');
+        return [...holder.querySelectorAll('.area[data-key]')].filter(el=>el.dataset.key!=='contador');
+      };
+      const selectKey=key=>{
+        selectedKey=key;
+        for(const el of stage.querySelectorAll('.area[data-key]'))el.dataset.selected=String(el.dataset.key===key);
+        if(key){targetPicker.value=key;appearancePicker.value=appearances[key]||'invisivel';appearancePicker.disabled=false;}
+        else{appearancePicker.value='invisivel';appearancePicker.disabled=true;}
+      };
+      const refreshTargets=(preferred)=>{
+        const elements=areasInView(), keys=[...new Set(elements.map(el=>el.dataset.key))];
+        targetPicker.replaceChildren();
+        for(const key of keys){const option=document.createElement('option');option.value=key;option.textContent=areaNames[key]||key;targetPicker.append(option)}
+        targetPicker.disabled=!keys.length;
+        selectKey(keys.includes(preferred)?preferred:keys[0]||null);
+      };
+      const switchView=()=>{
+        const name=view.value;
+        if(name==='info'){show('principal');openInfo()}
+        else{closeInfo();show(name)}
+        refreshTargets();
+      };
+      view.addEventListener('change',switchView);
+      targetPicker.addEventListener('change',()=>selectKey(targetPicker.value));
+      appearancePicker.addEventListener('change',()=>{
+        if(!selectedKey)return;
+        appearances[selectedKey]=appearancePicker.value;
+        updateAreaAppearance(selectedKey);
+      });
+      q('#editAllInvisible').addEventListener('click',()=>{
+        for(const el of areasInView()){
+          appearances[el.dataset.key]='invisivel';
+          updateAreaAppearance(el.dataset.key);
+        }
+        if(selectedKey)appearancePicker.value='invisivel';
+      });
+      q('#editPreview').addEventListener('change',e=>document.body.classList.toggle('editor-preview-mode',e.target.checked));
+      switchView();
+      q('#editMinimize').onclick=()=>{
+        const collapsed=q('#editorUI').classList.toggle('editor-collapsed');
+        q('#editMinimize').textContent=collapsed?'Expandir editor':'Minimizar editor';
+      };
+      stage.addEventListener('pointerdown',e=>{
+        if(q('#editPreview').checked)return;
+        const target=e.target.closest('.area[data-key]');
+        if(!target||target.dataset.key==='contador')return;
+        e.preventDefault();
+        const key=target.dataset.key;
+        if(!areasInView().includes(target))return;
+        selectKey(key);
+        const rect=(target.closest('#infoCard')||stage).getBoundingClientRect();
+        const p=places[key];if(!p)return;
+        const resize=!!e.target.closest('.resize-handle');
+        drag={target,key,rect,px:e.clientX,py:e.clientY,start:{...p},resize};
+        target.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove',e=>{
+        if(!drag)return;e.preventDefault();
+        const d=drag,dx=(e.clientX-d.px)/d.rect.width*100,dy=(e.clientY-d.py)/d.rect.height*100,p={...d.start};
+        if(d.resize){p.width=clamp(d.start.width+dx,5,100-d.start.left);p.height=clamp(d.start.height+dy,4,100-d.start.top)}
+        else{p.left=clamp(d.start.left+dx,0,100-p.width);p.top=clamp(d.start.top+dy,0,100-p.height)}
+        applyPos(d.target,d.key,p);
+      });
+      const end=e=>{if(drag){try{drag.target.releasePointerCapture(e.pointerId)}catch{}drag=null}};
+      stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+      q('#editCopy').onclick=async()=>{
+        const exported={};
+        for(const key of Object.keys(areaNames))exported[key]=appearances[key];
+        const serialized='// Copie estes dois blocos e substitua os correspondentes no config.js.\n'
+          +'// IMPORTANTE: mantenha principal.layout: "manual" para respeitar as posições editadas.\n'
+          +'hotspots: '+JSON.stringify(places,null,2)+',\n\n'
+          +'aparenciaBotoes: '+JSON.stringify(exported,null,2)+',';
+        q('#editOutput').value=serialized;q('#editOutput').select();
+        try{await navigator.clipboard.writeText(serialized);toast('Posições e aparência copiadas!')}
+        catch{document.execCommand('copy');toast('Código pronto para copiar!')}
+      };
+    }
+  })();
+  </script>
+</body>
+</html>

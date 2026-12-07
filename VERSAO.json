@@ -1,0 +1,16 @@
+{
+  "produto": "Premium Invites Studio",
+  "versao": "1.6",
+  "recursos": [
+    "editor de botoes",
+    "WhatsApp OG/Jekyll",
+    "iPhone audio",
+    "RSVP Supabase",
+    "0-20 acompanhantes",
+    "painel por link privado",
+    "Excel e CSV",
+    "notificacoes opcionais por email com Excel .xlsx formatado",
+    "album V6 (apenas testes anonimos)"
+  ],
+  "instalacao": "documentacao/CONFIGURAR-NOVO-CONVITE.md"
+}

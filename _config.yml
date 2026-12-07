@@ -1,0 +1,5 @@
+# Premium Invites Studio v1.3 — GitHub Pages / Jekyll
+# Não coloque url ou baseurl: o GitHub Pages detecta o repositório.
+# Publicar em: Settings > Pages > Deploy from a branch > main > /(root).
+plugins:
+  - jekyll-github-metadata
